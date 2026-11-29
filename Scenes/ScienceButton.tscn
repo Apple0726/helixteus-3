@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://cp2u1kgj60ic" path="res://Resources/default_theme.tres" id="2"]
 [ext_resource type="Shader" uid="uid://fumn7c8bmy23" path="res://Shaders/Grayscale.gdshader" id="3_ce5tw"]
 [ext_resource type="Script" uid="uid://dy27xrmeck1i4" path="res://Scripts/ScienceButton.gd" id="4"]
+[ext_resource type="AudioStream" uid="uid://d0r08w0vwddme" path="res://Audio/SFX/click_research.ogg" id="4_laqpb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ehtx8"]
 resource_local_to_scene = true
@@ -85,3 +86,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ResearchSound" type="AudioStreamPlayer2D" parent="." unique_id=42484513]
+stream = ExtResource("4_laqpb")
+volume_db = -10.0

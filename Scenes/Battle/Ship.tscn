@@ -11,7 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://m8wrm55x0xbe" path="res://Scenes/Battle/StatusEffects.tscn" id="8_ymlex"]
 [ext_resource type="PackedScene" uid="uid://ni58sxlrjgg4" path="res://Scenes/Battle/Buffs.tscn" id="9_0r8nl"]
 [ext_resource type="Texture2D" uid="uid://b1dcgxga387up" path="res://Graphics/Effects/spotlight_1.png" id="10"]
+[ext_resource type="AudioStream" uid="uid://dkghvgtkcvh8x" path="res://Audio/SFX/battle_prepare_bullet.ogg" id="14_afu82"]
+[ext_resource type="AudioStream" uid="uid://235x2x6pnnkv" path="res://Audio/SFX/battle_prepare_laser.ogg" id="15_q810o"]
+[ext_resource type="AudioStream" uid="uid://bu52f3ijtlyie" path="res://Audio/SFX/battle_prepare_light.ogg" id="16_jnedh"]
 [ext_resource type="AudioStream" uid="uid://das6rwveoi8io" path="res://Audio/SFX/overclock.ogg" id="17_53138"]
+[ext_resource type="AudioStream" uid="uid://dnrbjux75h0ky" path="res://Audio/SFX/debuff.ogg" id="17_q6qe3"]
+[ext_resource type="AudioStream" uid="uid://cs0ks3wuepgp4" path="res://Audio/SFX/light.ogg" id="18_q6qe3"]
+[ext_resource type="AudioStream" uid="uid://c7wgcngwa5k2b" path="res://Audio/SFX/wet.ogg" id="19_0r8nl"]
 [ext_resource type="PackedScene" uid="uid://b3b68o5fd52pr" path="res://Scenes/Battle/VelocityArrow.tscn" id="22_mql8i"]
 
 [sub_resource type="ShaderMaterial" id="4"]
@@ -1056,6 +1062,36 @@ libraries/ = SubResource("AnimationLibrary_mql8i")
 [node name="ExtraTurnSound" type="AudioStreamPlayer2D" parent="." unique_id=150639459]
 stream = ExtResource("17_53138")
 volume_db = -15.0
+bus = &"SFX"
+
+[node name="PrepareBulletSound" type="AudioStreamPlayer2D" parent="." unique_id=393241093]
+stream = ExtResource("14_afu82")
+volume_db = -2.0
+bus = &"SFX"
+
+[node name="PrepareLaserSound" type="AudioStreamPlayer2D" parent="." unique_id=146916885]
+stream = ExtResource("15_q810o")
+volume_db = 6.595
+bus = &"SFX"
+
+[node name="PrepareLightSound" type="AudioStreamPlayer2D" parent="." unique_id=1903700415]
+stream = ExtResource("16_jnedh")
+volume_db = 7.102
+bus = &"SFX"
+
+[node name="DebuffSound" type="AudioStreamPlayer2D" parent="." unique_id=577833833]
+stream = ExtResource("17_q6qe3")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="LightSound" type="AudioStreamPlayer2D" parent="." unique_id=103758992]
+stream = ExtResource("18_q6qe3")
+volume_db = -2.0
+bus = &"SFX"
+
+[node name="StatusEffectSound" type="AudioStreamPlayer2D" parent="." unique_id=910975137]
+stream = ExtResource("19_0r8nl")
+volume_db = -5.0
 bus = &"SFX"
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

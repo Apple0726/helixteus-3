@@ -175,6 +175,8 @@ func on_research():
 		return
 	if game.SP >= sc_cost:
 		game.SP -= sc_cost
+		if sc_lv == 0:
+			$ResearchSound.play()
 		sc_lv += 1
 		game.science_level[sc_id] = sc_lv
 		if sc_id == Science.ADVANCED_SPACE_CONSTRUCTION:

@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://00skisx0co51" path="res://Graphics/Buttons/DimensionView.png" id="33"]
 [ext_resource type="Texture2D" uid="uid://d0cx2q2op61vi" path="res://Graphics/Materials/cellulose.png" id="34"]
 [ext_resource type="Texture2D" uid="uid://b78p7e1sqq6lc" path="res://Graphics/Buttons/Stats.png" id="35"]
+[ext_resource type="AudioStream" uid="uid://c8nl0iqrfy1xe" path="res://Audio/SFX/sell.ogg" id="36_7gk6a"]
 [ext_resource type="Texture2D" uid="uid://cdwo4dwo5gdl7" path="res://Easter eggs/nice.jpg" id="36_g5ll0"]
 
 [sub_resource type="Animation" id="Animation_lrqkk"]
@@ -1292,6 +1293,10 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 texture = ExtResource("36_g5ll0")
+
+[node name="MoneySound" type="AudioStreamPlayer" parent="." unique_id=894498624]
+stream = ExtResource("36_7gk6a")
+volume_db = -10.0
 
 [connection signal="tree_entered" from="." to="." method="_on_HUD_tree_entered"]
 [connection signal="mouse_entered" from="Bookmarks/Bookmarked" to="." method="_on_Bookmarked_mouse_entered"]

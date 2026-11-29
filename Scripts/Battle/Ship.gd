@@ -257,10 +257,14 @@ func fire_weapon(weapon_type: int):
 			trail_color = Color.LIGHT_BLUE
 			var wet_turns = Data.battle_weapon_stats.bullet.status_effects[Battle.StatusEffect.WET][bullet_levels[PATH_2] - 1]
 			if wet_turns > 0:
-				status_effects[Battle.StatusEffect.WET] = wet_turns
-			var frozen_turns = Data.battle_weapon_stats.bullet.status_effects[Battle.StatusEffect.FROZEN][bullet_levels[PATH_2] - 1]
-			if frozen_turns > 0:
-				status_effects[Battle.StatusEffect.RADIOACTIVE] = frozen_turns
+				if bullet_levels[PATH_2] >= 3:
+					if game.planet_data[game.c_p].temperature > 373.0:
+						status_effects[Battle.StatusEffect.BURN] = wet_turns * clamp(remap(game.planet_data[game.c_p].temperature, 373.0, 3000.0, 1.0, 3.0), 1.0, 3.0)
+					else:
+						status_effects[Battle.StatusEffect.FROZEN] = wet_turns * clamp(remap(game.planet_data[game.c_p].temperature, 263.0, 0.0, 1.0, 3.0), 1.0, 3.0)
+					status_effects[Battle.StatusEffect.WET] = 0.0
+				else:
+					status_effects[Battle.StatusEffect.WET] = wet_turns
 		for i in projectile_num:
 			if HP <= 0:
 				break

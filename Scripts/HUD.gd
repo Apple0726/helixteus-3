@@ -387,6 +387,7 @@ func _on_ConvertMinerals_pressed():
 	game.sell_all_minerals()
 	$Bottom/Panel/AnimationPlayer.stop()
 	$Bottom/Panel/ColorRect.color.a = 0.0
+	$MoneySound.play()
 
 func _on_Ships_pressed():
 	game.toggle_panel("ships_panel")

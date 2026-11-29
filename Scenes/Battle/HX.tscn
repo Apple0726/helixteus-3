@@ -12,7 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://m8wrm55x0xbe" path="res://Scenes/Battle/StatusEffects.tscn" id="13_lq603"]
 [ext_resource type="Texture2D" uid="uid://b1dcgxga387up" path="res://Graphics/Effects/spotlight_1.png" id="14"]
 [ext_resource type="PackedScene" uid="uid://ni58sxlrjgg4" path="res://Scenes/Battle/Buffs.tscn" id="14_f8wif"]
+[ext_resource type="AudioStream" uid="uid://bnkaysxrol7yj" path="res://Audio/SFX/buff.ogg" id="14_idn2s"]
 [ext_resource type="PackedScene" uid="uid://b3b68o5fd52pr" path="res://Scenes/Battle/VelocityArrow.tscn" id="15_f8wif"]
+[ext_resource type="AudioStream" uid="uid://c7wgcngwa5k2b" path="res://Audio/SFX/wet.ogg" id="15_vwotm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1s5uh"]
 resource_local_to_scene = true
@@ -527,6 +529,16 @@ process_material = SubResource("22")
 
 [node name="LabelAnimation" type="AnimationPlayer" parent="." unique_id=1458712267]
 libraries/ = SubResource("AnimationLibrary_u6u7m")
+
+[node name="BuffSound" type="AudioStreamPlayer2D" parent="." unique_id=1318883889]
+stream = ExtResource("14_idn2s")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="StatusEffectSound" type="AudioStreamPlayer2D" parent="." unique_id=1958097363]
+stream = ExtResource("15_vwotm")
+volume_db = -5.0
+bus = &"SFX"
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

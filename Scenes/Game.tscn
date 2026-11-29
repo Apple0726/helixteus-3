@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://crjpo3xaanqvb" path="res://Graphics/Title screen/Discord.png" id="11"]
 [ext_resource type="Texture2D" uid="uid://mo4yu6npin41" path="res://Graphics/Title screen/BGTitle.png" id="12_lbihj"]
 [ext_resource type="Shader" uid="uid://cx4wx23pi5ith" path="res://Shaders/Cluster.gdshader" id="19_4v34t"]
+[ext_resource type="AudioStream" uid="uid://dkoqqod4b0m86" path="res://Audio/SFX/wormhole.ogg" id="21_rajel"]
 [ext_resource type="Texture2D" uid="uid://koi0aarpqj30" path="res://Graphics/Ships/Ship0.png" id="26"]
 [ext_resource type="Shader" uid="uid://dxhqjhwrfucit" path="res://Shaders/Blur.gdshader" id="30"]
 [ext_resource type="PackedScene" uid="uid://dtk1md86gqsln" path="res://Scenes/Fire.tscn" id="33"]
@@ -704,6 +705,10 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.364706, 0.968627, 0.968627, 1)
 metadata/_edit_lock_ = true
+
+[node name="WormholeSound" type="AudioStreamPlayer" parent="." unique_id=1718199700]
+stream = ExtResource("21_rajel")
+volume_db = -13.0
 
 [connection signal="text_submitted" from="Tooltips/Command" to="." method="_on_command_text_submitted"]
 [connection signal="pressed" from="Title/CenterContainer/VBoxContainer/NewGame" to="." method="_on_NewGame_pressed"]

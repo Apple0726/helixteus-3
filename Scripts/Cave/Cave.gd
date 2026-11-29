@@ -1030,6 +1030,7 @@ func take_all_from_chest(active_chest:int):
 			game.stats_univ.chests_looted += 1
 			game.stats_dim.chests_looted += 1
 			game.stats_global.chests_looted += 1
+		$Rover/LootChestSound.play()
 
 func on_chest_exited(area:Area2D):
 	call_deferred("hide_panel", true)
@@ -1225,11 +1226,13 @@ func _input(event):
 			if curr_slot < 0:
 				curr_slot = len(inventory) - 1
 			set_border(curr_slot)
+			$Rover/ItemEquipSound.play()
 		if event.is_action_released("scroll_down"):
 			curr_slot += 1
 			if curr_slot >= len(inventory):
 				curr_slot = 0
 			set_border(curr_slot)
+			$Rover/ItemEquipSound.play()
 		if ability_timer.is_stopped() and ability_num > 0:
 			if Input.is_action_just_pressed("Q") and ability != "":
 				if ability == "armor_3":
@@ -1322,6 +1325,7 @@ func go_up_cave():
 	else:
 		difficulty /= ProcGenSettings.cave_floor_difficulty
 	generate_cave(true if cave_floor == 1 else false, true)
+	$Rover/GoUpSound.play()
 
 
 func go_down_cave(initial_skip:bool = false):
@@ -1351,6 +1355,8 @@ func go_down_cave(initial_skip:bool = false):
 		game.earn_achievement("exploration", "reach_floor_24")
 	if not game.achievement_data.exploration.has("reach_floor_32") and cave_floor == 32:
 		game.earn_achievement("exploration", "reach_floor_32")
+	if not initial_skip:
+		$Rover/GoDownSound.play()
 
 func add_to_inventory(rsrc:int, content:float, remainders:Dictionary):
 	for i in len(inventory):
@@ -1386,7 +1392,7 @@ func save_cave_data():
 	cave_data_file.close()
 	DirAccess.copy_absolute(file_name + "~", file_name)
 	
-func exit_cave():
+func exit_cave(from_wormhole = false):
 	save_cave_data()
 	for i in len(inventory):
 		if inventory[i].is_empty():
@@ -1410,6 +1416,8 @@ func exit_cave():
 	i_w_w.clear()
 	game.switch_view("planet")
 	game.add_resources(i_w_w2)
+	if from_wormhole:
+		game.get_node("WormholeSound").play()
 	queue_free()
 
 func cooldown(duration:float):
@@ -1502,7 +1510,7 @@ func use_item(item:Dictionary, _tile_highlight, delta):
 		if item.type == Item.Type.PORTABLE_WORMHOLE:
 			if cave_floor <= Item.data[item.id].limit:
 				remove_item(item, 1)
-				exit_cave()
+				exit_cave(true)
 			else:
 				game.popup(tr("WH_ERROR"), 2.0)
 		if item.type == Item.Type.DRILL:
@@ -2055,7 +2063,7 @@ func _on_Exit_area_entered(_body):
 			call_deferred("show_right_info", tr("GO_UP"), go_up_cave)
 
 func on_WH_entered(_body):
-	show_right_info(tr("EXIT_CAVE"), exit_cave)
+	show_right_info(tr("EXIT_CAVE"), exit_cave.bind(true))
 
 func _on_Hole_area_entered(_body):
 	show_right_info(tr("GO_DOWN"), go_down_cave)

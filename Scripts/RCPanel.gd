@@ -191,6 +191,8 @@ func _on_Button_pressed():
 #				game.planet_HUD.get_node("VBoxContainer/Vehicles").visible = true
 		game.HUD.refresh()
 		game.HUD.get_node("Buttons/Vehicles/AnimationPlayer").play("Flash")
+		var tile_pos = Vector2(game.c_t % game.view.obj.wid, game.c_t / game.view.obj.wid) * 200.0 + Vector2.ONE * 100.0
+		game.view.obj.add_audio_stream_player(preload("res://Audio/SFX/rover_construct.ogg"), tile_pos, -4.0)
 	else:
 		game.popup(tr("NOT_ENOUGH_RESOURCES"), 1.5)
 

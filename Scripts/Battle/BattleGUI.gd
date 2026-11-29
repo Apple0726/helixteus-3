@@ -349,6 +349,7 @@ func _on_bullet_pressed() -> void:
 		refresh_info_label("bullet_2")
 	else:
 		bullet_2_selected_type = BIG_BULLET
+	ship_node.get_node("PrepareBulletSound").play()
 	game.hide_tooltip()
 
 
@@ -370,6 +371,7 @@ func _on_laser_pressed() -> void:
 	ship_node.get_node("FireWeaponAim").ship_node = ship_node
 	ship_node.get_node("FireWeaponAim").weapon_type = LASER
 	ship_node.get_node("FireWeaponAim").show()
+	ship_node.get_node("PrepareLaserSound").play()
 	game.hide_tooltip()
 
 
@@ -390,6 +392,7 @@ func _on_bomb_pressed() -> void:
 	ship_node.get_node("FireWeaponAim").multishot = 1
 	ship_node.get_node("FireWeaponAim").weapon_type = BOMB
 	ship_node.get_node("FireWeaponAim").show()
+	ship_node.get_node("PrepareBulletSound").play()
 	game.hide_tooltip()
 
 
@@ -406,6 +409,7 @@ func _on_light_pressed() -> void:
 	ship_node.add_light_cone()
 	$Info.show()
 	$Info.text = tr("CHANGE_EMISSION_CONE")
+	ship_node.get_node("PrepareLightSound").play()
 	game.hide_tooltip()
 
 

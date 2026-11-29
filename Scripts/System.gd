@@ -735,6 +735,8 @@ func build_MS(obj:Dictionary, MS_to_build:String):
 			game.autocollect.MS.energy += Helper.get_DS_output(obj)
 		elif obj.MS == "MB":
 			game.autocollect.MS.SP += Helper.get_MB_output(obj)
+			$ConstructMatBrainSound.position = obj.pos
+			$ConstructMatBrainSound.play()
 		elif obj.MS == "MME":
 			game.autocollect.MS.minerals += Helper.get_MME_output(obj)
 		elif obj.MS == "CBS":

@@ -146,15 +146,25 @@ func set_cmp():
 				get_parent().inventory[index].id = component_name
 			if component_type == Item.Type.ROVER_MINING:
 				get_parent().rover_mining = true
+				$AudioStreamPlayer.stream = preload("res://Audio/SFX/equip_mining_laser.ogg")
+				$AudioStreamPlayer.play()
 			elif component_type == Item.Type.ROVER_WEAPON:
 				get_parent().rover_weapons = true
+				$AudioStreamPlayer.stream = preload("res://Audio/SFX/equip_laser.ogg")
+				$AudioStreamPlayer.play()
 		else:
 			if component_type == Item.Type.ROVER_ARMOR:
 				get_parent().armor = component_name
+				$AudioStreamPlayer.stream = preload("res://Audio/SFX/equip_armor.ogg")
+				$AudioStreamPlayer.play()
 			elif component_type == Item.Type.ROVER_CC:
 				get_parent().CC = component_name
+				$AudioStreamPlayer.stream = preload("res://Audio/SFX/equip_CC.ogg")
+				$AudioStreamPlayer.play()
 			elif component_type == Item.Type.ROVER_WHEELS:
 				get_parent().wheels = component_name
+				$AudioStreamPlayer.stream = preload("res://Audio/SFX/equip_wheel.ogg")
+				$AudioStreamPlayer.play()
 	get_parent().refresh()
 	_on_close_button_pressed()
 

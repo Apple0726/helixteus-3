@@ -18,9 +18,13 @@
 [ext_resource type="Texture2D" uid="uid://cslf5agen531d" path="res://Graphics/Cave/MMIcons/NextFloor.png" id="17"]
 [ext_resource type="Texture2D" uid="uid://uyvtci76f3tm" path="res://Graphics/Clusters/0.png" id="17_f1kta"]
 [ext_resource type="AudioStream" uid="uid://djsyjnactuti8" path="res://Audio/SFX/break_rock.ogg" id="18_dfqh5"]
+[ext_resource type="AudioStream" uid="uid://c7pgntr1n8q6g" path="res://Audio/SFX/loot_chest.ogg" id="19_f1kta"]
 [ext_resource type="PackedScene" uid="uid://2s0chovxmhln" path="res://Scenes/InventorySlot.tscn" id="20"]
+[ext_resource type="AudioStream" uid="uid://dqnjf2t6p61bs" path="res://Audio/SFX/cave_go_up_floor.ogg" id="20_yvdt3"]
 [ext_resource type="Texture2D" uid="uid://cbployr7rnqpu" path="res://Graphics/Cave/MMIcons/Exit.png" id="21"]
+[ext_resource type="AudioStream" uid="uid://ctqql8wl2k5uu" path="res://Audio/SFX/cave_go_down_floor.ogg" id="21_dfqh5"]
 [ext_resource type="Texture2D" uid="uid://dxr8x86jdcd2p" path="res://Graphics/Tiles/Highlight.jpg" id="22"]
+[ext_resource type="AudioStream" uid="uid://chos556tgmnen" path="res://Audio/SFX/toggle.ogg" id="22_dfqh5"]
 [ext_resource type="Texture2D" uid="uid://bl07f3wef0muv" path="res://Graphics/Icons/HP.png" id="23"]
 [ext_resource type="PackedScene" uid="uid://di212twja6t76" path="res://Scenes/Dialogue.tscn" id="24"]
 [ext_resource type="Texture2D" uid="uid://d03u105amdf1c" path="res://Graphics/Icons/Inventory.png" id="25"]
@@ -837,6 +841,26 @@ shape = SubResource("155")
 
 [node name="BreakRockSound" type="AudioStreamPlayer2D" parent="Rover" unique_id=394875908]
 stream = ExtResource("18_dfqh5")
+bus = &"SFX"
+
+[node name="LootChestSound" type="AudioStreamPlayer2D" parent="Rover" unique_id=481333499]
+stream = ExtResource("19_f1kta")
+volume_db = -1.0
+bus = &"SFX"
+
+[node name="GoUpSound" type="AudioStreamPlayer2D" parent="Rover" unique_id=1547459990]
+stream = ExtResource("20_yvdt3")
+volume_db = 6.0
+bus = &"SFX"
+
+[node name="GoDownSound" type="AudioStreamPlayer2D" parent="Rover" unique_id=470982869]
+stream = ExtResource("21_dfqh5")
+volume_db = 6.0
+bus = &"SFX"
+
+[node name="ItemEquipSound" type="AudioStreamPlayer2D" parent="Rover" unique_id=1671598598]
+stream = ExtResource("22_dfqh5")
+volume_db = -3.0
 bus = &"SFX"
 
 [node name="RoDEffects" type="Node2D" parent="." unique_id=2019073024]

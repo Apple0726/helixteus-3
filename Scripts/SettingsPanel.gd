@@ -67,23 +67,23 @@ func _ready():
 	$Panel/Sounds/Music.value = Settings.music_volume
 	$Panel/Sounds/SFX.value = Settings.SFX_volume
 	$Panel/Sounds/MusicPitch.set_pressed_no_signal(Settings.pitch_affected)
-	$Panel/Graphics/Vsync.button_pressed = Settings.vsync
-	$Panel/Graphics/AutosaveLight.button_pressed = Settings.autosave_light
-	$Panel/Graphics/EnableShaders.button_pressed = Settings.enable_shaders
-	$Panel/Graphics/Screenshake.button_pressed = Settings.screen_shake
-	$Panel/Game/AutosellMinerals.button_pressed = Settings.autosell
+	$Panel/Graphics/Vsync.set_pressed_no_signal(Settings.vsync)
+	$Panel/Graphics/AutosaveLight.set_pressed_no_signal(Settings.autosave_light)
+	$Panel/Graphics/EnableShaders.set_pressed_no_signal(Settings.enable_shaders)
+	$Panel/Graphics/Screenshake.set_pressed_no_signal(Settings.screen_shake)
+	$Panel/Game/AutosellMinerals.set_pressed_no_signal(Settings.autosell)
 	$Panel/Graphics/Fullscreen.set_pressed_no_signal(Settings.fullscreen)
 	$Panel/Game/Autosave.value = Settings.autosave_interval
 	$Panel/Game/BackupIntervalSlider.value = Settings.backup_interval
 	$Panel/Game/MaxBackupsSlider.value = Settings.max_backups
 	$Panel/Game/BackupWithMinimalInterruption.mouse_entered.connect(game.show_tooltip.bind(tr("BACKUP_WITH_MINIMAL_INTERRUPTION_DESC")))
 	$Panel/Game/BackupWithMinimalInterruption.mouse_exited.connect(game.hide_tooltip)
-	$Panel/Game/BackupWithMinimalInterruption.button_pressed = Settings.backup_with_minimal_interruption
+	$Panel/Game/BackupWithMinimalInterruption.set_pressed_no_signal(Settings.backup_with_minimal_interruption)
 	$Panel/Graphics/FPS/FPS.value = Settings.max_fps
 	$Panel/Graphics/SpaceLOD/StaticSpaceLOD.value = Settings.static_space_LOD
 	$Panel/Graphics/SpaceLOD/DynamicSpaceLOD.value = Settings.dynamic_space_LOD
 	$Panel/Misc/OPCursor.set_pressed_no_signal(Settings.op_cursor)
-	$Panel/Misc/ShowFPS.button_pressed = Settings.show_fps
+	$Panel/Misc/ShowFPS.set_pressed_no_signal(Settings.show_fps)
 	set_notation()
 
 func _on_Main_audio_value_changed(value):
@@ -109,6 +109,7 @@ func refresh():
 func _on_Vsync_toggled(button_pressed):
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (button_pressed) else DisplayServer.VSYNC_DISABLED)
 	save_config("graphics", "vsync", button_pressed)
+	$ToggleSound.play()
 
 func _on_Autosave_value_changed(value):
 	$Panel/Game/Label3.text = "%d %s" % [value, tr("S_SECOND")]
@@ -124,6 +125,7 @@ func _on_AutosaveLight_toggled(button_pressed):
 	save_config("game", "autosave_light", button_pressed)
 	if is_instance_valid(game.HUD):
 		game.HUD.refresh()
+	$ToggleSound.play()
 
 func _on_FPS_value_changed(value):
 	$Panel/Graphics/FPS/Label2.text = str(int(value))
@@ -137,6 +139,7 @@ func _on_AutosellMinerals_toggled(button_pressed):
 
 func _on_Fullscreen_toggled(button_pressed):
 	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (button_pressed) else Window.MODE_WINDOWED
+	$ToggleSound.play()
 
 func _on_Standard_pressed():
 	Settings.notation = "standard"
@@ -184,6 +187,7 @@ func _on_MusicPitch_toggled(button_pressed):
 		if game.tile_data[game.c_t].has("aurora"):
 			game.music_player.pitch_scale *= 0.95
 	save_config("audio", "pitch_affected", button_pressed)
+	$ToggleSound.play()
 
 func _on_EnableShaders_toggled(button_pressed):
 	Settings.enable_shaders = button_pressed
@@ -192,6 +196,7 @@ func _on_EnableShaders_toggled(button_pressed):
 	if game.c_v == "science_tree":
 		game.get_node("ScienceTreeBG").visible = button_pressed
 	save_config("graphics", "enable_shaders", button_pressed)
+	$ToggleSound.play()
 
 func _on_Screenshake_toggled(button_pressed):
 	Settings.screen_shake = button_pressed
@@ -205,6 +210,7 @@ func _on_OPCursor_toggled(button_pressed):
 	else:
 		Input.set_custom_mouse_cursor(null)
 	save_config("misc", "op_cursor", button_pressed)
+	$ToggleSound.play()
 
 func _on_OPCursor_mouse_exited():
 	if Settings.op_cursor:
@@ -246,6 +252,7 @@ func _on_show_fps_toggled(toggled_on: bool) -> void:
 	Settings.show_fps = toggled_on
 	game.fps_text.visible = toggled_on
 	save_config("misc", "show_fps", toggled_on)
+	$ToggleSound.play()
 
 func _on_backup_interval_slider_value_changed(value: float) -> void:
 	Settings.backup_interval = value

@@ -272,6 +272,7 @@ func debuff_attack():
 		target_ship.attack_buff = buff * pow((target_ship.attack_buff + buff) / buff, 0.8)
 	buff_animation(target_ship.position, Color.RED)
 	target_ship.update_info_labels()
+	target_ship.get_node("DebuffSound").play()
 	
 func buff_animation(pos:Vector2, mod:Color):
 	var attack_icon = Sprite2D.new()
@@ -310,6 +311,7 @@ func buff_attack():
 		target_HX.attack_buff += buff
 	buff_animation(target_HX.position, Color.WHITE)
 	target_HX.update_info_labels()
+	target_HX.get_node("BuffSound").play()
 
 func spawn_magic_star(callback):
 	var magic_star = Sprite2D.new()

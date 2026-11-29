@@ -339,7 +339,12 @@ func damage_entity(weapon_data: Dictionary, shooter: BattleEntity = null):
 		var crit_chance = weapon_data.get("crit_hit_chance_mult", 1.0) * crit_hit_chance_base * weapon_data.get("crit_hit_mult", 1.0) * (10.0 if status_effects[Battle.StatusEffect.EXPOSED] > 0.0 else 1.0)
 		var critical = randf() < crit_chance
 		if critical:
-			actual_damage *= 2
+			actual_damage *= 2.0
+		if status_effects[Battle.StatusEffect.FROZEN] > 0.0:
+			actual_damage *= 2.0
+			status_effects[Battle.StatusEffect.FROZEN] = 0.0
+			$StatusEffectSound.stream = preload("res://Audio/SFX/unfreeze.ogg")
+			$StatusEffectSound.play()
 		var damage_nullified = weapon_data.has("nullify_damage_chance") and randf() < weapon_data.nullify_damage_chance
 		if damage_nullified:
 			actual_damage = 0
@@ -394,6 +399,14 @@ func damage_entity(weapon_data: Dictionary, shooter: BattleEntity = null):
 					else:
 						base_turns = st
 					if randf() < base_probability * (1.0 - status_effect_resistances[effect]):
+						if status_effects[effect] == 0.0 and has_node("StatusEffectSound"):
+							$StatusEffectSound.stream = null
+							if effect == Battle.StatusEffect.WET:
+								$StatusEffectSound.stream = preload("res://Audio/SFX/wet.ogg")
+							elif effect == Battle.StatusEffect.FROZEN:
+								$StatusEffectSound.stream = preload("res://Audio/SFX/freeze.ogg")
+							if $StatusEffectSound.stream != null:
+								$StatusEffectSound.play()
 						status_effects[effect] = base_turns * pow((status_effects[effect] + base_turns) / base_turns, 0.8)
 			if weapon_data.has("buffs"):
 				for buff in weapon_data.buffs:

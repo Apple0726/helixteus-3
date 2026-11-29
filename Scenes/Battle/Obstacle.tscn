@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://m8wrm55x0xbe" path="res://Scenes/Battle/StatusEffects.tscn" id="5_c5aoj"]
 [ext_resource type="PackedScene" uid="uid://ni58sxlrjgg4" path="res://Scenes/Battle/Buffs.tscn" id="5_fg6fk"]
 [ext_resource type="Texture2D" uid="uid://7ffsf7xuvfw2" path="res://Graphics/Icons/attack.png" id="6_urlmv"]
+[ext_resource type="AudioStream" uid="uid://c7wgcngwa5k2b" path="res://Audio/SFX/wet.ogg" id="9_8jwmc"]
 
 [sub_resource type="Shader" id="Shader_ey2x8"]
 code = "shader_type canvas_item;
@@ -118,6 +119,11 @@ offset_left = -68.0
 offset_top = 116.0
 offset_right = 68.0
 offset_bottom = 156.0
+
+[node name="StatusEffectSound" type="AudioStreamPlayer2D" parent="." unique_id=915808390]
+stream = ExtResource("9_8jwmc")
+volume_db = -5.0
+bus = &"SFX"
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

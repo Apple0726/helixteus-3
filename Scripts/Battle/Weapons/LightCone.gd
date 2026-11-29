@@ -110,6 +110,7 @@ func fire_light(fade_delay: float):
 	$LightPolygon.color.a = 1.0
 	light_anim.tween_property($LightPolygon, "modulate:a", 0.0, fade_delay)
 	light_anim.tween_callback(queue_free)
+	shooter.get_node("LightSound").play()
 
 func unhighlight_targets():
 	for target in weapon_datas:

@@ -45,6 +45,8 @@ func _on_HSlider_value_changed(value):
 		money_node.get_node("Text").text = Helper.format_num(money_value)
 
 func _on_Button_pressed():
+	if is_zero_approx($HSlider.value):
+		return
 	if type == "Materials":
 		game.mats[obj] -= rounded_value
 		if game.mats[obj] < 0:
@@ -56,6 +58,7 @@ func _on_Button_pressed():
 	game.add_resources({"money":money_value})
 	game.popup(tr("SALE_SUCCESS"), 1.5)
 	game.inventory.refresh()
+	game.HUD.get_node("MoneySound").play()
 	game.HUD.refresh()
 	_on_close_button_pressed()
 

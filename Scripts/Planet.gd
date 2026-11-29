@@ -1275,6 +1275,7 @@ func _unhandled_input(event):
 				game.mine_tile(tile_id)
 		if bldg_to_construct == -1:
 			items_collected.clear()
+			var tile_pos = Vector2(tile_id % wid, tile_id / wid) * 200.0 + Vector2.ONE * 100.0
 			if tile.has("bldg"):
 				if game.item_to_use.id != -1 and Item.data[game.item_to_use.id].type == Item.Type.OVERCLOCK:
 					var orig_num:int = game.item_to_use.num
@@ -1282,7 +1283,7 @@ func _unhandled_input(event):
 					var center_tile_pos = Vector2.ZERO
 					if tiles_selected.is_empty():
 						overclock_successful = overclock_bldg(tile, tile_id, curr_time)
-						center_tile_pos = Vector2(tile_id % wid, tile_id / wid) * 200.0 + Vector2.ONE * 100.0
+						center_tile_pos = tile_pos
 					else:
 						var num_tiles = 0
 						for _tile in tiles_selected:
@@ -1295,15 +1296,7 @@ func _unhandled_input(event):
 					game.remove_items(game.item_to_use.id, orig_num - game.item_to_use.num)
 					game.update_item_cursor()
 					if overclock_successful:
-						var overclock_sound = AudioStreamPlayer2D.new()
-						overclock_sound.stream = preload("res://Audio/SFX/overclock.ogg")
-						overclock_sound.pitch_scale = randf_range(0.9, 1.1)
-						overclock_sound.volume_db = -6.0
-						overclock_sound.bus = "SFX"
-						overclock_sound.position = center_tile_pos
-						add_child(overclock_sound)
-						overclock_sound.play()
-						overclock_sound.finished.connect(overclock_sound.queue_free)
+						add_audio_stream_player(preload("res://Audio/SFX/overclock.ogg"), center_tile_pos, -6.0)
 				else:
 					click_bldg_tile(tile, tile_id)
 					mouse_pos = Vector2.ZERO
@@ -1313,6 +1306,7 @@ func _unhandled_input(event):
 						game.money -= tile.ancient_bldg.repair_cost
 						var AB_name = tile.ancient_bldg.name
 						var AB_id = tile.ancient_bldg.id
+						add_audio_stream_player(preload("res://Audio/SFX/repair_building.ogg"), tile_pos, -4.0)
 						p_i.ancient_bldgs[AB_name][AB_id].erase("repair_cost")
 						game.planet_data_persistent[p_i.l_id].ancient_bldgs[AB_name][AB_id].repaired = true
 						if AB_name == AncientBuilding.NUCLEAR_FUSION_REACTOR:
@@ -1378,6 +1372,17 @@ func _unhandled_input(event):
 			remove_selected_white_rects()
 		if game.get_node("UI").has_node("BottomInfo"):
 			game.get_node("UI/BottomInfo").on_close_pressed()
+
+func add_audio_stream_player(stream, pos:Vector2, volume:float):
+	var audio_player = AudioStreamPlayer2D.new()
+	audio_player.stream = stream
+	audio_player.pitch_scale = randf_range(0.9, 1.1)
+	audio_player.volume_db = volume
+	audio_player.bus = "SFX"
+	audio_player.position = pos
+	add_child(audio_player)
+	audio_player.play()
+	audio_player.finished.connect(audio_player.queue_free)
 
 func on_wormhole_click(tile:Dictionary, tile_id:int):
 	if tile.wormhole.active:
