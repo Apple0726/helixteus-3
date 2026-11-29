@@ -1713,7 +1713,7 @@ func add_cluster():
 		generate_clusters()
 	if galaxy_data.is_empty():
 		generate_galaxies(c_c)
-	view.shapes_data = u_i.cluster_data[c_c].shapes
+	view.shapes_data = u_i.cluster_data_persistent[c_c].get("shapes", [])
 	view.add_obj("Cluster", u_i.cluster_data[c_c]["view"]["pos"], u_i.cluster_data[c_c]["view"]["zoom"])
 	if ships_travel_data.c_coords.c == c_c:
 		u_i.cluster_data[c_c]["explored"] = true
@@ -1750,7 +1750,7 @@ func add_galaxy():
 			galaxy_data_persistent[c_g].name = "%s %s" % [tr("GALAXY"), c_g]
 	if system_data.is_empty():
 		generate_systems(c_g)
-	view.shapes_data = galaxy_data[c_g].get("shapes", [])
+	view.shapes_data = galaxy_data_persistent[c_g].get("shapes", [])
 	view.add_obj("Galaxy", galaxy_data[c_g].view.pos, galaxy_data[c_g].view.zoom)
 	if ships_travel_data.c_g_coords.g == c_g_g:
 		galaxy_data[c_g]["explored"] = true
@@ -1860,6 +1860,7 @@ func remove_universe():
 	view.remove_obj("universe")
 
 func remove_cluster():
+	u_i.cluster_data_persistent[c_c].shapes = view.shapes_data
 	if Settings.enable_shaders:
 		$ClusterBG.fade_out()
 	$Stars/AnimationPlayer.play_backwards("StarFade")
@@ -1867,7 +1868,7 @@ func remove_cluster():
 	Helper.save_obj("Clusters", c_c, galaxy_data_persistent)
 
 func remove_galaxy():
-	galaxy_data[c_g].shapes = view.shapes_data
+	galaxy_data_persistent[c_g].shapes = view.shapes_data
 	view.remove_obj("galaxy")
 	Helper.save_obj("Clusters", c_c, galaxy_data_persistent)
 	Helper.save_obj("Galaxies", c_g_g, system_data_persistent)
@@ -1923,7 +1924,6 @@ func generate_clusters():
 		"id":0,
 		"visible":true,
 		"type":0,
-		"shapes":[],
 		"class":ClusterType.GROUP,
 		"name":tr("LOCAL_GROUP"),
 		"pos":Vector2.ZERO,
@@ -1943,7 +1943,6 @@ func generate_clusters():
 			"parent": c_u,
 			"visible": TEST,
 			"galaxies": [],
-			"shapes": [],
 			"modifiers": [],
 			"id": c_id,
 			"seed":rng.randi()
@@ -1994,7 +1993,6 @@ func generate_galaxies(id:int):
 			"id":0,
 			"l_id":0,
 			"type":0,
-			"shapes":[],
 			"name":tr("MILKY_WAY"),
 			"pos":Vector2.ZERO,
 			"rotation":0.0,
@@ -2027,7 +2025,6 @@ func generate_galaxies(id:int):
 			"rotation": rng.randf_range(0.0, 2.0 * PI),
 			"id": g_id + galaxies_generated,
 			"l_id": g_id,
-			"shapes": [],
 			"seed": rng.randi(),
 		}
 		if rng.randf() < ProcGenSettings.elliptical_spiral_galaxy_ratio:

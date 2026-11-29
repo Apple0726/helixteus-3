@@ -1,44 +1,44 @@
 {
     "en": {
-        "lines": 1634,
-        "words": 11528,
-        "chars": 70181,
+        "lines": 1630,
+        "words": 11495,
+        "chars": 69953,
         "name": "English"
     },
     "fr": {
-        "lines": 495,
-        "words": 1964,
-        "chars": 12465,
+        "lines": 493,
+        "words": 1931,
+        "chars": 12249,
         "name": "Français"
     },
     "it": {
-        "lines": 1021,
-        "words": 6726,
-        "chars": 44182,
+        "lines": 1017,
+        "words": 6684,
+        "chars": 43883,
         "name": "Italiano"
     },
     "zh": {
-        "lines": 1635,
-        "words": 2124,
-        "chars": 22686,
+        "lines": 1631,
+        "words": 2120,
+        "chars": 22618,
         "name": "中文"
     },
     "de": {
-        "lines": 1658,
-        "words": 10429,
-        "chars": 76069,
+        "lines": 1654,
+        "words": 10400,
+        "chars": 75809,
         "name": "Deutsch"
     },
     "es": {
-        "lines": 1146,
-        "words": 7823,
-        "chars": 49600,
+        "lines": 1142,
+        "words": 7782,
+        "chars": 49310,
         "name": "Español"
     },
     "ko": {
-        "lines": 900,
-        "words": 2401,
-        "chars": 8652,
+        "lines": 937,
+        "words": 2709,
+        "chars": 9944,
         "name": "한국어"
     },
     "sv": {
@@ -48,27 +48,27 @@
         "name": "Svenska"
     },
     "hu": {
-        "lines": 1613,
-        "words": 8676,
-        "chars": 63866,
+        "lines": 1611,
+        "words": 8653,
+        "chars": 63686,
         "name": "Magyar"
     },
     "ja": {
-        "lines": 1077,
-        "words": 1179,
-        "chars": 17571,
+        "lines": 1073,
+        "words": 1175,
+        "chars": 17468,
         "name": "日本語"
     },
     "nl": {
-        "lines": 972,
-        "words": 4752,
-        "chars": 32996,
+        "lines": 968,
+        "words": 4723,
+        "chars": 32775,
         "name": "Nederlands"
     },
     "ru": {
-        "lines": 839,
-        "words": 3205,
-        "chars": 24164,
+        "lines": 837,
+        "words": 3184,
+        "chars": 23992,
         "name": "Русский"
     },
     "pl": {
