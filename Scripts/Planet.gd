@@ -533,9 +533,9 @@ func constr_bldg(tile_id:int, curr_time:int, _bldg_to_construct:int, mass_build:
 		}
 		if not game.show.has("minerals") and _bldg_to_construct == Building.MINERAL_EXTRACTOR:
 			game.show["minerals"] = true
-			game.show["shop"] = true
-			game.HUD.minerals.visible = true
+			game.show.shop = true
 			game.HUD.shop.visible = true
+			game.HUD.minerals.visible = true
 			game.HUD.MU.visible = true
 			game.HUD.get_node("Bottom/Panel").visible = true
 		game.u_i.xp += constr_costs_total.money / 100.0
@@ -963,7 +963,7 @@ func duplicate_building_callable():
 
 func upgrade_building_callable(called_from_right_click = true):
 	if is_instance_valid(game.upgrade_panel):
-		game.upgrade_panel.planet.clear()
+		game.upgrade_panel.planet = {}
 	if called_from_right_click:
 		tile_over = right_clicked_tile
 	game.toggle_panel("upgrade_panel")

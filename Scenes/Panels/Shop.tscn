@@ -133,6 +133,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_bppng")
 
+[node name="Label" type="Label" parent="Items" unique_id=24713532]
+modulate = Color(0.60122263, 0.60122305, 0.60122293, 1)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
 [node name="Grid" type="GridContainer" parent="Items" unique_id=378915964]
 layout_mode = 2
 size_flags_horizontal = 3

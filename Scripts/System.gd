@@ -674,7 +674,7 @@ func build_MS(obj:Dictionary, MS_to_build:String):
 				error = true
 		else:
 			var sc:int = Helper.get_science_from_MS(obj.MS)
-			if game.science_level[sc] <= obj.MS_lv:
+			if game.science_level[sc] < obj.MS_lv:
 				error = true
 		if error:
 			game.popup(tr("NO_SCIENCE_TO_REPAIR_MS"), 2.0)

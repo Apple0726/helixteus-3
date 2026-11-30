@@ -36,6 +36,7 @@ func change_tab(_tab:int):
 func _on_btn_pressed(_tab:int):
 	tab = _tab
 	change_tab(_tab)
+	$Items/Label.text = ""
 	if tab == OVERCLOCK:
 		$Desc.text = tr("OVERCLOCKS_DESC")
 		for item_id in [Item.OVERCLOCK1, Item.OVERCLOCK2, Item.OVERCLOCK3, Item.OVERCLOCK4, Item.OVERCLOCK5, Item.OVERCLOCK6]:
@@ -59,25 +60,28 @@ func _on_btn_pressed(_tab:int):
 			$Items/Grid.add_child(item)
 	elif tab == PICKAXE:
 		$Desc.text = tr("PICKAXES_DESC")
-		for pickaxe_name in game.pickaxes_info:
-			var item_name = tr(pickaxe_name.to_upper())
-			var item_texture = load("res://Graphics//Pickaxes/%s.png" % pickaxe_name)
-			var description = "%s\n\n%s: %s\n%s: %s" % [tr("%s_DESC" % pickaxe_name.to_upper()), tr("MINING_SPEED"), game.pickaxes_info[pickaxe_name].speed * game.engineering_bonus.PS, tr("DURABILITY"), game.pickaxes_info[pickaxe_name].durability]
-			var tooltip_txt:String = "%s\n%s\n" % [item_name, description]
-			var tooltip_icons:Array = []
-			var costs:Dictionary = game.pickaxes_info[pickaxe_name].costs
-			for cost in costs.keys():
-				tooltip_txt += "@i %s" % Helper.format_num(costs[cost])
-				if cost == "money":
-					tooltip_icons.append(Data.money_icon)
-				else:
-					tooltip_icons.append(null)
-			var item = preload("res://Scenes/ShopItem.tscn").instantiate()
-			item.get_node("TextureRect").texture = item_texture
-			item.get_node("TextureButton").mouse_entered.connect(Callable(game, "show_tooltip").bind(tooltip_txt, {"imgs": tooltip_icons}))
-			item.get_node("TextureButton").mouse_exited.connect(Callable(game, "hide_tooltip"))
-			item.get_node("TextureButton").pressed.connect(Callable(self, "set_item_info").bind(item_name, costs, item_texture, item, pickaxe_name))
-			$Items/Grid.add_child(item)
+		if game.stats_univ.bldgs_built >= 10:
+			for pickaxe_name in game.pickaxes_info:
+				var item_name = tr(pickaxe_name.to_upper())
+				var item_texture = load("res://Graphics//Pickaxes/%s.png" % pickaxe_name)
+				var description = "%s\n\n%s: %s\n%s: %s" % [tr("%s_DESC" % pickaxe_name.to_upper()), tr("MINING_SPEED"), game.pickaxes_info[pickaxe_name].speed * game.engineering_bonus.PS, tr("DURABILITY"), game.pickaxes_info[pickaxe_name].durability]
+				var tooltip_txt:String = "%s\n%s\n" % [item_name, description]
+				var tooltip_icons:Array = []
+				var costs:Dictionary = game.pickaxes_info[pickaxe_name].costs
+				for cost in costs.keys():
+					tooltip_txt += "@i %s" % Helper.format_num(costs[cost])
+					if cost == "money":
+						tooltip_icons.append(Data.money_icon)
+					else:
+						tooltip_icons.append(null)
+				var item = preload("res://Scenes/ShopItem.tscn").instantiate()
+				item.get_node("TextureRect").texture = item_texture
+				item.get_node("TextureButton").mouse_entered.connect(Callable(game, "show_tooltip").bind(tooltip_txt, {"imgs": tooltip_icons}))
+				item.get_node("TextureButton").mouse_exited.connect(Callable(game, "hide_tooltip"))
+				item.get_node("TextureButton").pressed.connect(Callable(self, "set_item_info").bind(item_name, costs, item_texture, item, pickaxe_name))
+				$Items/Grid.add_child(item)
+		else:
+			$Items/Label.text = tr("UNLOCK_BY_CONSTRUCTING_X_BLDGS").format({"num": 10})
 
 func set_item_info(_item_name:String, _item_costs:Dictionary, _item_texture, _item_node, item_id):
 	for item in $Items/Grid.get_children():

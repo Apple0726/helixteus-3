@@ -385,5 +385,5 @@ func scale_objects(new_scale:float):
 	if game.c_v != "galaxy":
 		return
 	if new_scale > STAR_AUTOSCALE_MIN_THRESHOLD and new_scale < 2.0 and not game.overlay_data.galaxy.visible:
-		for i in len(game.system_data):
+		for i in len(star_btns):
 			star_btns[i].scale = Vector2.ONE / new_scale * STAR_AUTOSCALE_MIN_THRESHOLD * overlays[i].original_scale

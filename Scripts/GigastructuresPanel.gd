@@ -42,7 +42,7 @@ func update_info():
 	$Panel/PPMult.visible = bldg == TRIANGULUM_PROBE and not is_equal_approx(PP_mult, 1.0)
 	$Panel/PPMult.label_text = tr("PP_MULTIPLIER") + ": " + str(Helper.clever_round(PP_mult))
 	$Panel/PPMult.refresh()
-	$Panel/ProdCostMult.visible = bldg != TRIANGULUM_PROBE or game.subject_levels.dimensional_power >= 6
+	$Panel/ProdCostMult.visible = bldg != TRIANGULUM_PROBE
 	$Panel/VBox/ProductionPerSec.visible = bldg != TRIANGULUM_PROBE
 	$Panel/VBox/Production.visible = not bldg in [TRIANGULUM_PROBE, GALAXY_KILLER]
 	$Panel/VBox/StoneMM.visible = bldg == GALAXY_KILLER

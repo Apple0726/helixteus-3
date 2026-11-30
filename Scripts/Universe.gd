@@ -51,6 +51,8 @@ func on_cluster_click (id:int):
 		game.switch_view("cluster", {"fn":"set_custom_coords", "fn_args":[["c_c"], [id]]})
 
 func scale_objects(new_scale:float):
+	if game.c_v != "universe":
+		return
 	if new_scale > CLUSTER_AUTOSCALE_MIN_THRESHOLD and new_scale < CLUSTER_AUTOSCALE_MAX_THRESHOLD:
 		for i in len(btns):
 			btns[i].btn.scale = Vector2.ONE / new_scale * CLUSTER_AUTOSCALE_MIN_THRESHOLD * btns[i].original_scale

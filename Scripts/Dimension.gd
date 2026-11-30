@@ -581,7 +581,7 @@ func set_bonuses():
 	for bonus in game.maths_bonus:
 		if $ModifyDimension/Maths/Control/CostGrowthFactors.has_node(NodePath(bonus)):
 			game.maths_bonus[bonus] = $ModifyDimension/Maths/Control/CostGrowthFactors.get_node(NodePath(bonus)).value
-		else:
+		elif $ModifyDimension/Maths/Control.has_node(NodePath(bonus)):
 			game.maths_bonus[bonus] = $ModifyDimension/Maths/Control.get_node(NodePath(bonus)).value
 	for bonus in game.physics_bonus:
 		if bonus in ["MVOUP", "BI", "aurora_spawn_probability", "aurora_width_multiplier", "perpendicular_auroras"]:
