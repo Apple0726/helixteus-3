@@ -4,6 +4,7 @@ extends Control
 var on_button = false
 
 func _ready():
+	$FilterProdMults/OptionButton.get_popup().max_size.y = 500.0
 	refresh()
 
 func is_one_element_true(dict:Dictionary):
@@ -88,3 +89,24 @@ func _on_Terraform_pressed():
 
 func _on_Terraform_mouse_entered():
 	game.show_tooltip(tr("TERRAFORM"))
+
+var mults = []
+func setup_filter_prod_mult(rsrc:String, rsrc_prod_bonuses):
+	$FilterProdMults.visible = rsrc_prod_bonuses.has(rsrc) and len(rsrc_prod_bonuses[rsrc]) > 1
+	if $FilterProdMults.visible:
+		$FilterProdMults/OptionButton.clear()
+		var parts = tr("ONLY_SHOW_MULT_GREATER_THAN").split("{mult}")
+		$FilterProdMults/Prefix.text = parts[0]
+		$FilterProdMults/Suffix.text = parts[1]
+		mults.clear()
+		for mult in rsrc_prod_bonuses[rsrc]:
+			$FilterProdMults/OptionButton.add_item(Helper.format_num(mult, true, 3))
+			mults.append(mult)
+		$FilterProdMults/OptionButton.select(len(rsrc_prod_bonuses[rsrc]) - 1)
+
+
+func _on_option_button_item_selected(index: int) -> void:
+	game.view.dragging = false
+	var mult_selected = mults[index]
+	for tile_bonus in get_tree().get_nodes_in_group("tile_bonus_nodes"):
+		tile_bonus.visible = tile_bonus.rsrc_mult >= mult_selected

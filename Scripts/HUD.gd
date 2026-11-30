@@ -43,6 +43,7 @@ func _on_Button_pressed():
 
 func _ready():
 	refresh()
+	refresh_cluster_info()
 	set_ship_btn_shader()
 
 func refresh_visibility():
@@ -243,14 +244,18 @@ func refresh():
 		if ship.has("leveled_up"):
 			$Buttons/Ships/Levelup.show()
 			break
-	$Top/ClusterInfo.visible = game.c_c != 0 and game.c_v != "universe"
-	if $Top/ClusterInfo.visible:
-		$Top/ClusterInfo/Redshift.text = "%.2f" % game.u_i.cluster_data[game.c_c].redshift
 	set_ship_btn_shader()
 	refresh_visibility()
 	refresh_bookmarks()
 	await get_tree().process_frame
 	game.refresh_achievements()
+
+func refresh_cluster_info():
+	if not game or not is_inside_tree():
+		return
+	$Top/ClusterInfo.visible = game.c_c != 0 and game.c_v != "universe"
+	if $Top/ClusterInfo.visible:
+		$Top/ClusterInfo/Redshift.text = "%.2f" % game.u_i.cluster_data[game.c_c].redshift
 
 func _on_Shop_pressed():
 	click_sound.play()

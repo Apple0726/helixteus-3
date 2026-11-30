@@ -249,6 +249,30 @@ text = "HOLD_SHIFT_TO_MASS_BUILD"
 label_settings = SubResource("LabelSettings_1kyj1")
 horizontal_alignment = 2
 
+[node name="FilterProdMults" type="HBoxContainer" parent="." unique_id=1453643594]
+visible = false
+layout_mode = 0
+offset_left = 790.0
+offset_top = 82.0
+offset_right = 1271.0
+offset_bottom = 105.0
+mouse_filter = 2
+alignment = 2
+
+[node name="Prefix" type="Label" parent="FilterProdMults" unique_id=457837056]
+layout_mode = 2
+size_flags_horizontal = 8
+horizontal_alignment = 2
+
+[node name="OptionButton" type="OptionButton" parent="FilterProdMults" unique_id=2007367084]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Suffix" type="Label" parent="FilterProdMults" unique_id=2094769817]
+layout_mode = 2
+size_flags_horizontal = 8
+
 [connection signal="mouse_entered" from="VBoxContainer/Terraform" to="." method="_on_Terraform_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/Terraform" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Terraform" to="." method="_on_Terraform_pressed"]
@@ -258,3 +282,4 @@ horizontal_alignment = 2
 [connection signal="mouse_entered" from="VBoxContainer/Construct" to="." method="_on_Construct_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/Construct" to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Construct" to="." method="_on_Construct_pressed"]
+[connection signal="item_selected" from="FilterProdMults/OptionButton" to="." method="_on_option_button_item_selected"]

@@ -1491,8 +1491,9 @@ func switch_view(new_view:String, other_params:Dictionary = {}):
 				ship_customize_screen.get_node("Label").text = other_params.get("label_text", "")
 				if is_instance_valid(HUD) and is_ancestor_of(HUD):
 					$HUD.remove_child(HUD)
-		if c_v in ["planet", "system", "galaxy", "cluster", "universe", "mining", "science_tree"] and is_instance_valid(HUD) and is_ancestor_of(HUD):
+		if c_v in ["planet", "system", "galaxy", "cluster", "universe", "mining", "science_tree"] and is_instance_valid(HUD):
 			HUD.refresh()
+			HUD.refresh_cluster_info()
 	if not other_params.has("dont_fade_anim"):
 		view_tween = create_tween()
 		view_tween.tween_property(view, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.25)

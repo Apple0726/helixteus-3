@@ -455,10 +455,8 @@ func get_rsrc_from_rock(contents:Dictionary, tile:Dictionary, p_i:Dictionary, ti
 	var layer:String = get_layer(tile, p_i)
 	for content in contents:
 		var amount = contents[content]
+		game.add_resources(content)
 		if game.mats.has(content):
-			game.mats[content] += amount
-			if not game.show.has("plant_button") and content == "soil":
-				game.show.plant_button = true
 			if game.help.has("materials"):
 				if game.c_u == 0 and game.dim_num == 1:
 					game.popup_window(tr("YOU_MINED_MATERIALS"), tr("MATERIALS"))
@@ -475,23 +473,6 @@ func get_rsrc_from_rock(contents:Dictionary, tile:Dictionary, p_i:Dictionary, ti
 				game.show.metals = true
 				if is_instance_valid(game.inventory):
 					game.inventory.get_node("TabBar/Metals").visible = true
-			game.mets[content] += amount
-		elif content == "stone":
-			game.add_resources({"stone":contents.stone})
-		elif content == "ship_locator":
-			if not game.objective.is_empty() and game.objective.type == game.ObjectiveType.SIGNAL and game.objective.id == 11:
-				game.objective.current += 1
-			game.second_ship_hints.ship_locator = true
-			tile.erase("ship_locator_depth")
-		else:
-			game[content] += amount
-		if tile.has("artifact") and tile.depth >= 5000:
-			game.fourth_ship_hints.artifact_found = true
-			tile.erase("artifact")
-			if game.fourth_ship_hints.boss_rekt:
-				game.popup_window("%s\n%s" % [tr("ARTIFACT_FOUND_DESC"), tr("ARTIFACT_FOUND_DESC2")], tr("ARTIFACT_FOUND"))
-			else:
-				game.popup_window(tr("ARTIFACT_FOUND_DESC"), tr("ARTIFACT_FOUND"))
 		if not game.show.has(content):
 			game.show[content] = true
 	if tile.mining.has("current_deposit") and tile.mining.current_deposit.progress > tile.mining.current_deposit.size - 1:

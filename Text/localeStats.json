@@ -1,8 +1,8 @@
 {
     "en": {
-        "lines": 1630,
-        "words": 11495,
-        "chars": 69953,
+        "lines": 1631,
+        "words": 11500,
+        "chars": 69983,
         "name": "English"
     },
     "fr": {
@@ -20,7 +20,7 @@
     "zh": {
         "lines": 1631,
         "words": 2120,
-        "chars": 22618,
+        "chars": 22639,
         "name": "中文"
     },
     "de": {
@@ -36,9 +36,9 @@
         "name": "Español"
     },
     "ko": {
-        "lines": 937,
-        "words": 2709,
-        "chars": 9944,
+        "lines": 938,
+        "words": 2713,
+        "chars": 9960,
         "name": "한국어"
     },
     "sv": {
@@ -54,21 +54,21 @@
         "name": "Magyar"
     },
     "ja": {
-        "lines": 1073,
-        "words": 1175,
-        "chars": 17468,
+        "lines": 1072,
+        "words": 1174,
+        "chars": 17458,
         "name": "日本語"
     },
     "nl": {
-        "lines": 968,
-        "words": 4723,
-        "chars": 32775,
+        "lines": 967,
+        "words": 4718,
+        "chars": 32750,
         "name": "Nederlands"
     },
     "ru": {
-        "lines": 837,
-        "words": 3184,
-        "chars": 23992,
+        "lines": 836,
+        "words": 3179,
+        "chars": 23954,
         "name": "Русский"
     },
     "pl": {

@@ -1726,7 +1726,23 @@ func initiate_ancient_building_construction(type:int, costs:Dictionary):
 		var v = gray_tile.position / 200.0
 		tween2.tween_property(gray_tile.material, "shader_parameter/amount", 1.0, 0.2)
 	game.HUD.refresh()
-	
+
+var rsrc_prod_bonuses = {}
+
+func calc_rsrc_prod_bonuses():
+	rsrc_prod_bonuses.clear()
+	for tile in game.tile_data:
+		if not tile.has("resource_production_bonus"):
+			continue
+		for rsrc in tile.resource_production_bonus:
+			rsrc_prod_bonuses[rsrc] = rsrc_prod_bonuses.get(rsrc, [])
+			var mult = tile.resource_production_bonus[rsrc]
+			if mult not in rsrc_prod_bonuses[rsrc]:
+				rsrc_prod_bonuses[rsrc].append(mult)
+	for rsrc in rsrc_prod_bonuses:
+		rsrc_prod_bonuses[rsrc].sort()
+		rsrc_prod_bonuses[rsrc].reverse()
+
 func construct(type:int, costs:Dictionary):
 	constructing_ancient_building_tier = -1
 	finish_construct()
@@ -1754,6 +1770,8 @@ func construct(type:int, costs:Dictionary):
 		rsrc = "energy"
 	elif type == Building.BORING_MACHINE:
 		rsrc = "stone"
+	calc_rsrc_prod_bonuses()
+	game.planet_HUD.setup_filter_prod_mult(rsrc, rsrc_prod_bonuses)
 	var grayed_out_tile_positions:PackedVector2Array
 	for i in wid:
 		for j in wid:
@@ -1771,6 +1789,7 @@ func construct(type:int, costs:Dictionary):
 		var v = gray_tile.position / 200.0
 		tween2.tween_property(gray_tile.material, "shader_parameter/amount", 1.0, 0.2)
 	game.HUD.refresh()
+	game.HUD.get_node("Top/ClusterInfo").hide()
 	var bonus_rsrc_icon
 	if rsrc != "":
 		bonus_rsrc_icon = Data["%s_icon" % rsrc]
@@ -1852,6 +1871,8 @@ func finish_construct():
 	var tween2 = create_tween()
 	tween2.tween_property(game.HUD.get_node("Top/TextureRect"), "modulate", Color.WHITE, 0.2)
 	game.planet_HUD.get_node("MassBuild").visible = false
+	game.planet_HUD.get_node("FilterProdMults").visible = false
+	game.HUD.refresh_cluster_info()
 
 func _on_Planet_tree_exited():
 	queue_free()

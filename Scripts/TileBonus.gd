@@ -1,11 +1,13 @@
 extends ColorRect
 @onready var label = $TileBonus/Label
 @onready var texture_rect = $TileBonus/TextureRect
+var rsrc_mult:float
 
 func set_icon(texture):
 	texture_rect.texture = texture
 
 func set_multiplier(mult:float):
+	rsrc_mult = mult
 	label.text = "x %s" % Helper.format_num(mult, true, 3)
 	var c:Color
 	if mult < 3.0:
