@@ -3124,7 +3124,8 @@ func generate_tiles(id:int, first_time:bool):
 		AB_can_spawn_factor = 750.0
 	if rng.randf() < AB_can_spawn_factor / coldest_star_temp:
 		base_ancient_bldg_probability = 1 if p_i.temperature < temperature_factor else -pow(p_i.temperature / temperature_factor - 1, 2) + 1
-	planet_data[id].ancient_bldgs = {}
+	if not planet_data[id].has("discovered"):
+		planet_data[id].ancient_bldgs = {}
 	planet_data_persistent[id].ancient_bldgs = planet_data[id].ancient_bldgs
 	var spaceport_spawned = false
 	if c_s_g != 0:
@@ -3170,10 +3171,11 @@ func generate_tiles(id:int, first_time:bool):
 				}
 				if rng.randf() < 1.0 - 0.5 * exp(-pow(p_i.temperature - 273, 2) / 20000.0) / pow(obj.tier, 2):
 					obj["repair_cost"] = 100000.0 * pow(obj.tier, 20) * rng.randf_range(1, 3) * Data.ancient_bldg_repair_cost_multipliers[ancient_bldg]
-				if p_i.ancient_bldgs.has(ancient_bldg):
-					p_i.ancient_bldgs[ancient_bldg].append(obj)
-				else:
-					p_i.ancient_bldgs[ancient_bldg] = [obj]
+				if not planet_data[id].has("discovered"):
+					if p_i.ancient_bldgs.has(ancient_bldg):
+						p_i.ancient_bldgs[ancient_bldg].append(obj)
+					else:
+						p_i.ancient_bldgs[ancient_bldg] = [obj]
 	if p_i.has("lake") and p_i.lake.state == "g":
 		p_i.erase("lake")
 	planet_data[id]["discovered"] = true

@@ -138,7 +138,7 @@ func _on_StartCharging_pressed():
 			if target_p_i.has("bookmarked"):
 				game.bookmarks.planet.erase(str(target_p_i.id))
 				game.HUD.planet_grid_btns.remove_child(game.HUD.planet_grid_btns.get_node(str(target_p_i.id)))
-			if target_p_i.has("MS") and target_p_i.MS == "MME":
+			if target_p_i.has("MS") and target_p_i.MS == "MME" and not target_p_i.has("repair_cost"):
 				game.autocollect.MS.minerals -= Helper.get_MME_output(target_p_i)
 				game.mineral_capacity -= Helper.get_MME_capacity(target_p_i)
 			if target_p_i.has("tile_num"):

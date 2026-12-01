@@ -90,12 +90,14 @@ mode_overrides_title = false
 file_mode = 0
 access = 2
 filters = PackedStringArray("*.hx3 ; HX3 save files")
+use_native_dialog = true
 
 [node name="Export" type="FileDialog" parent="." unique_id=1090129413]
 size = Vector2i(898, 400)
 mode_overrides_title = false
 access = 2
 filters = PackedStringArray("*.hx3 ; HX3 save files")
+use_native_dialog = true
 
 [node name="PopupBackground" type="ColorRect" parent="." unique_id=1320866463]
 visible = false

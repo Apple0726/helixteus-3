@@ -1,8 +1,8 @@
 {
     "en": {
-        "lines": 1631,
-        "words": 11500,
-        "chars": 69983,
+        "lines": 1629,
+        "words": 11488,
+        "chars": 69922,
         "name": "English"
     },
     "fr": {
@@ -12,33 +12,33 @@
         "name": "Français"
     },
     "it": {
-        "lines": 1017,
-        "words": 6684,
-        "chars": 43883,
+        "lines": 1015,
+        "words": 6672,
+        "chars": 43809,
         "name": "Italiano"
     },
     "zh": {
-        "lines": 1631,
-        "words": 2120,
-        "chars": 22639,
+        "lines": 1629,
+        "words": 2118,
+        "chars": 22628,
         "name": "中文"
     },
     "de": {
-        "lines": 1654,
-        "words": 10400,
-        "chars": 75809,
+        "lines": 1652,
+        "words": 10390,
+        "chars": 75746,
         "name": "Deutsch"
     },
     "es": {
-        "lines": 1142,
-        "words": 7782,
-        "chars": 49310,
+        "lines": 1140,
+        "words": 7768,
+        "chars": 49234,
         "name": "Español"
     },
     "ko": {
-        "lines": 938,
-        "words": 2713,
-        "chars": 9960,
+        "lines": 1034,
+        "words": 3507,
+        "chars": 13151,
         "name": "한국어"
     },
     "sv": {
@@ -48,27 +48,27 @@
         "name": "Svenska"
     },
     "hu": {
-        "lines": 1611,
-        "words": 8653,
-        "chars": 63686,
+        "lines": 1609,
+        "words": 8644,
+        "chars": 63618,
         "name": "Magyar"
     },
     "ja": {
-        "lines": 1072,
-        "words": 1174,
-        "chars": 17458,
+        "lines": 1070,
+        "words": 1172,
+        "chars": 17428,
         "name": "日本語"
     },
     "nl": {
-        "lines": 967,
-        "words": 4718,
-        "chars": 32750,
+        "lines": 965,
+        "words": 4704,
+        "chars": 32682,
         "name": "Nederlands"
     },
     "ru": {
-        "lines": 836,
-        "words": 3179,
-        "chars": 23954,
+        "lines": 834,
+        "words": 3167,
+        "chars": 23876,
         "name": "Русский"
     },
     "pl": {

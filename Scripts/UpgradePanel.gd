@@ -417,8 +417,8 @@ func _on_Upgrade_pressed():
 				var base_prod:float = diff * planet.pressure
 				for el in planet.atmosphere:
 					Helper.add_atom_production(el, base_prod * planet.atmosphere[el])
-				Helper.add_energy_from_NFR(planet, base_prod)
-				Helper.add_cellulose_from_CS(planet, base_prod)
+				Helper.add_energy_from_NFR(planet, base_prod, true)
+				Helper.add_cellulose_from_CS(planet, base_prod, true)
 			elif planet.bldg.name == Building.RESEARCH_LAB:
 				game.autocollect.rsrc.SP += diff * planet.resource_production_bonus.get("SP", 1.0)
 			elif planet.bldg.name == Building.MINERAL_EXTRACTOR:

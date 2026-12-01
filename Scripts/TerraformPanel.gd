@@ -112,11 +112,11 @@ func terraform_planet():
 	elif ancient_bldg_id == AncientBuilding.NUCLEAR_FUSION_REACTOR:
 		for nfr in p_i.ancient_bldgs[AncientBuilding.NUCLEAR_FUSION_REACTOR]:
 			if not nfr.has("repair_cost"):
-				Helper.add_energy_from_NFR(p_i, p_i.bldg.path_1_value)
+				Helper.add_energy_from_NFR(p_i, p_i.bldg.path_1_value, true)
 	elif ancient_bldg_id == AncientBuilding.CELLULOSE_SYNTHESIZER:
 		for cs in p_i.ancient_bldgs[AncientBuilding.CELLULOSE_SYNTHESIZER]:
 			if not cs.has("repair_cost"):
-				Helper.add_cellulose_from_CS(p_i, p_i.bldg.path_1_value)
+				Helper.add_cellulose_from_CS(p_i, p_i.bldg.path_1_value, true)
 	if tf_type in [Building.GREENHOUSE, Building.ATOM_MANIPULATOR, Building.SUBATOMIC_PARTICLE_REACTOR]:
 		p_i.bldg.path_2 = 1
 		p_i.bldg.path_2_value = Data.path_2[tf_type].value
@@ -264,7 +264,7 @@ func _on_atmosphere_extractor_pressed():
 	if p_i.ancient_bldgs.has(AncientBuilding.NUCLEAR_FUSION_REACTOR):
 		var needs_repair = false
 		for nfr in p_i.ancient_bldgs[AncientBuilding.NUCLEAR_FUSION_REACTOR]:
-			if nfr.has("repair_cost"):
+			if nfr.has("repair_cost") and not nfr.has("repaired"):
 				needs_repair = true
 				break
 		if needs_repair:
@@ -276,7 +276,7 @@ func _on_atmosphere_extractor_pressed():
 	if p_i.ancient_bldgs.has(AncientBuilding.CELLULOSE_SYNTHESIZER):
 		var needs_repair = false
 		for cs in p_i.ancient_bldgs[AncientBuilding.CELLULOSE_SYNTHESIZER]:
-			if cs.has("repair_cost"):
+			if cs.has("repair_cost") and not cs.has("repaired"):
 				needs_repair = true
 				break
 		if needs_repair:

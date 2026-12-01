@@ -135,9 +135,12 @@ func refresh():
 		if atom_to_rsrc:
 			_on_Switch_pressed()
 	else:
+		var molecule_total_weight = 0.0
 		for atom in reactions[resource_selected].atoms:
-			ratios[atom] = 1000.0 / (Data.molar_mass[atom] * reactions[resource_selected].atoms[atom])
+			molecule_total_weight += Data.molar_mass[atom] * reactions[resource_selected].atoms[atom]
 			atom_costs[atom] = 0.0
+		for atom in reactions[resource_selected].atoms:
+			ratios[atom] = 1000.0 / molecule_total_weight * reactions[resource_selected].atoms[atom]
 		$Panel/Control/Switch.show()
 	var max_slider_value = get_max_slider_value()
 	var rsrc_value = $Panel/Control/HSlider.value * max_slider_value.value

@@ -453,9 +453,8 @@ func get_rock_layer(tile:Dictionary, p_i:Dictionary):
 
 func get_rsrc_from_rock(contents:Dictionary, tile:Dictionary, p_i:Dictionary, tile_id:int):
 	var layer:String = get_layer(tile, p_i)
+	game.add_resources(contents)
 	for content in contents:
-		var amount = contents[content]
-		game.add_resources(content)
 		if game.mats.has(content):
 			if game.help.has("materials"):
 				if game.c_u == 0 and game.dim_num == 1:
@@ -850,7 +849,7 @@ func add_autocollect(p_i:Dictionary, tile:Dictionary, mult_diff:float):
 		add_GH_produce_to_autocollect(extra_produce, tile.get("aurora", 0.0) + 1.0)
 		
 
-func add_energy_from_NFR(p_i:Dictionary, base:float):
+func add_energy_from_NFR(p_i:Dictionary, base:float, terraformed = false):
 	if not p_i.ancient_bldgs.has(AncientBuilding.NUCLEAR_FUSION_REACTOR):
 		return
 	for nfr in p_i.ancient_bldgs[AncientBuilding.NUCLEAR_FUSION_REACTOR]:
@@ -868,9 +867,10 @@ func add_energy_from_NFR(p_i:Dictionary, base:float):
 			S += 1.0 * p_i.atmosphere.H
 		S *= base * prod_mult
 		game.autocollect.rsrc.energy += S
-		game.tile_data[nfr.tile].ancient_bldg.production = game.tile_data[nfr.tile].ancient_bldg.get("production", 0) + S
+		if not terraformed:
+			game.tile_data[nfr.tile].ancient_bldg.production = game.tile_data[nfr.tile].ancient_bldg.get("production", 0) + S
 
-func add_cellulose_from_CS(p_i:Dictionary, base:float):
+func add_cellulose_from_CS(p_i:Dictionary, base:float, terraformed = false):
 	if not p_i.ancient_bldgs.has(AncientBuilding.CELLULOSE_SYNTHESIZER):
 		return
 	for cs in p_i.ancient_bldgs[AncientBuilding.CELLULOSE_SYNTHESIZER]:
@@ -898,7 +898,8 @@ func add_cellulose_from_CS(p_i:Dictionary, base:float):
 		cellulose.O /= 5.0
 		var cellulose_molecules:float = [cellulose.C, cellulose.H, cellulose.O].min()
 		game.autocollect.mats.cellulose += base * prod_mult * cellulose_molecules
-		game.tile_data[cs.tile].ancient_bldg.production = game.tile_data[cs.tile].ancient_bldg.get("production", 0) + base * prod_mult * cellulose_molecules
+		if not terraformed:
+			game.tile_data[cs.tile].ancient_bldg.production = game.tile_data[cs.tile].ancient_bldg.get("production", 0) + base * prod_mult * cellulose_molecules
 
 func add_atom_production(el:String, base_prod:float):
 	if el == "NH3":

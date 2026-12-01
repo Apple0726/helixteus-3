@@ -483,13 +483,14 @@ func construct_ancient_building(tile_id:int, ancient_building:int):
 		return
 	if game.check_enough(constr_costs_total):
 		game.deduct_resources(constr_costs_total)
-		var obj = {"tile":tile_id, "tier":constructing_ancient_building_tier}
+		var p_i_AB = {"tile":tile_id, "tier":constructing_ancient_building_tier}
+		var tile_AB = {"tile":tile_id, "tier":constructing_ancient_building_tier, "name":ancient_building}
 		if p_i.ancient_bldgs.has(ancient_building):
-			p_i.ancient_bldgs[ancient_building].append(obj)
+			p_i.ancient_bldgs[ancient_building].append(p_i_AB)
 		else:
-			p_i.ancient_bldgs[ancient_building] = [obj]
+			p_i.ancient_bldgs[ancient_building] = [p_i_AB]
 		for j in ([tile_id, tile_id+1, tile_id+wid, tile_id+1+wid] if ancient_building == AncientBuilding.NUCLEAR_FUSION_REACTOR else [tile_id]):
-			game.tile_data[j].ancient_bldg = {"name":ancient_building, "tier":constructing_ancient_building_tier, "id":tile_id}
+			game.tile_data[j].ancient_bldg = tile_AB
 			Helper.set_tile_data_persistent(j, "ancient_bldg", game.tile_data[j].ancient_bldg)
 		game.ancient_building_counters[ancient_building][constructing_ancient_building_tier] = game.ancient_building_counters[ancient_building].get(constructing_ancient_building_tier, 0) + 1
 		game.u_i.xp += constr_costs_total.money / 100.0

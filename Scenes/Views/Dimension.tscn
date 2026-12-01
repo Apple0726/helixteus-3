@@ -1316,17 +1316,17 @@ text = "(50)"
 [node name="time_speed" type="Label" parent="ModifyDimension/Physics/Control/Defaults" unique_id=181470624]
 layout_mode = 0
 offset_left = 376.0
-offset_top = 1471.0
+offset_top = 1432.0
 offset_right = 418.0
-offset_bottom = 1496.0
+offset_bottom = 1457.0
 text = "(50)"
 
 [node name="age" type="Label" parent="ModifyDimension/Physics/Control/Defaults" unique_id=1556052842]
 layout_mode = 0
 offset_left = 376.0
-offset_top = 1512.0
+offset_top = 1472.0
 offset_right = 418.0
-offset_bottom = 1537.0
+offset_bottom = 1497.0
 text = "(15)"
 
 [node name="Chemistry" type="ScrollContainer" parent="ModifyDimension" unique_id=1280580292]
