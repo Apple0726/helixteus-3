@@ -44,11 +44,14 @@ func perform_backup(backup_name = "backup"):
 	if len(files) >= Settings.max_backups:
 		backup_dir.remove(files[0])
 	backup_total_files = Helper.get_directory_properties("user://%s" % c_sv, ["Backups"]).files
-	await Helper.export_save(c_sv, backup_dir_path + "/{save_name}_{backup_name}_{datetime_string}.hx3".format({
+	var backup_file_name = "/{save_name}_{backup_name}_{datetime_string}.hx3".format({
 		"save_name": c_sv,
 		"backup_name": backup_name,
 		"datetime_string":Time.get_datetime_string_from_system(),
-	}))
+	})
+	if OS.get_name() == "Windows":
+		backup_file_name = backup_file_name.replace(":", "-") # FileAccess.open() does not like paths with colons in it on Windows
+	await Helper.export_save(c_sv, backup_dir_path + backup_file_name)
 	$Timer.start(Settings.backup_interval * 60.0)
 	ready_to_backup = false
 	is_backing_up = false
