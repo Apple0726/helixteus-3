@@ -90,7 +90,7 @@ func add_GS_marker(g_i:Dictionary, galaxy_btn):
 
 func load_bldg_info():
 	for g_i in game.galaxy_data:
-		if g_i.is_empty():
+		if g_i.is_empty() or g_i.has("destroyed") or g_i.has("GS") or not g_i.has("discovered"):
 			continue
 		var system_data:Array = game.open_obj("Galaxies", g_i.id)
 		for s_i in system_data:
