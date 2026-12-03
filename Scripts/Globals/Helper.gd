@@ -1221,13 +1221,8 @@ func get_directory_properties(path, blacklist:Array = []):
 					total_size += properties.size
 					total_files += properties.files
 			else:
-				var file = FileAccess.open_compressed(file_path, FileAccess.READ, FileAccess.COMPRESSION_ZSTD)
-				if not file:
-					file = FileAccess.open(file_path, FileAccess.READ)
-				if file:
-					total_size += file.get_length()
-					total_files += 1
-					file.close()
+				total_size += FileAccess.get_size(file_path)
+				total_files += 1
 			file_name = directory.get_next()
 	return {"size": total_size, "files": total_files}
 
