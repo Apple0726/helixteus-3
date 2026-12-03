@@ -54,13 +54,14 @@ func _ready():
 	rect.visible = false
 	add_child(rect)
 
+var input_vector = Vector2.ZERO
+
 func _process(delta):
 	if not Input.is_action_pressed("left_click"):
 		dragged = false
 	if not limit_to_viewport:
 		return
 	if move_with_keyboard:
-		var input_vector = Vector2.ZERO
 		input_vector.x = Input.get_action_strength("A") - Input.get_action_strength("D")
 		input_vector.y = Input.get_action_strength("W") - (Input.get_action_strength("S") if not Input.is_action_pressed("ctrl") else 0.0)
 		input_vector = input_vector.normalized()
@@ -150,26 +151,30 @@ func _process(delta):
 							tween.set_parallel(true)
 							tween.tween_property(tile_bonus_node, "color:a", 0.6, 0.1)
 							tween.tween_property(tile_bonus_node.get_node("TileBonus"), "modulate:a", 0.0, 0.1)
-			elif scale.x >= 0.25 and obj.icons_hidden:
-				for time_bar in obj.time_bars:
-					time_bar.node.visible = true
-				for rsrc in obj.rsrcs:
-					if is_instance_valid(rsrc):
-						rsrc.visible = true
-				for hbox in obj.hboxes:
-					if not hbox or not is_instance_valid(hbox):
-						continue
-					hbox.visible = true
-				for glow in get_tree().get_nodes_in_group("ancient_bldg_glows"):
-					glow.hide()
-				obj.icons_hidden = false
-				obj.timer.wait_time = 0.1
-				if not get_tree().get_nodes_in_group("tile_bonus_nodes").is_empty():
-					for tile_bonus_node in get_tree().get_nodes_in_group("tile_bonus_nodes"):
-						var tween = create_tween()
-						tween.set_parallel(true)
-						tween.tween_property(tile_bonus_node, "color:a", 0.0, 0.1)
-						tween.tween_property(tile_bonus_node.get_node("TileBonus"), "modulate:a", 1.0, 0.1)
+			elif scale.x >= 0.25:
+				if is_view_changing():
+					var viewport_rect = get_viewport_rect()
+					for time_bar in obj.time_bars:
+						if not time_bar.node.visible and viewport_rect.has_point(time_bar.node.global_position):
+							time_bar.node.visible = true
+					for rsrc in obj.rsrcs:
+						if is_instance_valid(rsrc) and not rsrc.visible and viewport_rect.has_point(rsrc.global_position):
+							rsrc.visible = true
+				if obj.icons_hidden:
+					for hbox in obj.hboxes:
+						if not hbox or not is_instance_valid(hbox):
+							continue
+						hbox.visible = true
+					for glow in get_tree().get_nodes_in_group("ancient_bldg_glows"):
+						glow.hide()
+					obj.icons_hidden = false
+					obj.timer.wait_time = 0.1
+					if not get_tree().get_nodes_in_group("tile_bonus_nodes").is_empty():
+						for tile_bonus_node in get_tree().get_nodes_in_group("tile_bonus_nodes"):
+							var tween = create_tween()
+							tween.set_parallel(true)
+							tween.tween_property(tile_bonus_node, "color:a", 0.0, 0.1)
+							tween.tween_property(tile_bonus_node.get_node("TileBonus"), "modulate:a", 1.0, 0.1)
 		if obj.dimensions:
 			var margin = obj.dimensions * scale.x
 			var right_margin = global_position.x + margin
@@ -469,4 +474,4 @@ func _zoom_at_point_animate(zoom_change: float):
 	zoom_tween.tween_property(self, "position", position - to_local(mouse_position) * scale.x * (zoom_change - 1.0), 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CIRC)
 
 func is_view_changing():
-	return zoom_tween and zoom_tween.is_running() or dragging
+	return zoom_tween and zoom_tween.is_running() or dragging or not input_vector.is_zero_approx()

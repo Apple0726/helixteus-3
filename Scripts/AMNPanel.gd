@@ -13,8 +13,8 @@ var rsrc_type:String
 var atom_costs:Dictionary = {}
 var reactions:Dictionary = {
 	"stone":{"energy_cost":1.0, "difficulty":0.01, "atoms":["H", "He", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "K", "Ca", "Ti", "Cr", "Mn", "Fe", "Co", "Ni", "Xe", "Ta", "W", "Os", "Ir", "U", "Np", "Pu"]},
-	"cellulose":{"type":"mats", "atoms":{"C":3, "H":5, "O":2.5}, "energy_cost":50.0, "difficulty":0.005},
-	"soil":{"type":"mats", "atoms":{"C":1, "H":9, "O":5, "Si":2, "Al":1, "Mg":0.2, "N":0.3, "P":0.2, "Fe":1}, "energy_cost":140.0, "difficulty":0.01},
+	"cellulose":{"type":"mats", "atoms":{"C":6, "H":10, "O":5}, "energy_cost":50.0, "difficulty":0.005},
+	"soil":{"type":"mats", "atoms":{"C":5, "H":40, "O":20, "Si":10, "Al":4, "Mg":1, "N":2, "P":1, "Fe":4}, "energy_cost":140.0, "difficulty":0.01},
 	"silicon":{"type":"mats", "atoms":{"Si":1}, "energy_cost":15.0, "difficulty":0.005},
 	"lead":{"type":"mets", "atoms":{"Pb":1}, "energy_cost":8.0, "difficulty":0.01},
 	"copper":{"type":"mets", "atoms":{"Cu":1}, "energy_cost":10.0, "difficulty":0.015},
@@ -64,7 +64,13 @@ func show_recipe_tooltip(rsrc:String):
 		unlocked = false
 		sc_to_unlock = tr("UNLOCK_BY_RESEARCHING_X").format({"science": tr("EXOTIC_MATERIAL_MANIPULATION_SC")})
 	if unlocked:
-		game.show_tooltip(tr(rsrc.to_upper()))
+		var tooltip = tr(rsrc.to_upper())
+		if rsrc != "stone":
+			for atom in reactions[rsrc].atoms:
+				tooltip += " "
+				tooltip += "[img height=2em]res://Graphics/Atoms/%s.png[/img]" % atom
+				tooltip += str(reactions[rsrc].atoms[atom])
+		game.show_tooltip(tooltip)
 	else:
 		var st = "[color=#999999]({locked}) {metal}\n{details}".format({
 			"locked": tr("LOCKED"),

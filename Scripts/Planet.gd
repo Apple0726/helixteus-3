@@ -436,15 +436,15 @@ func show_tooltip(tile, tile_id:int):
 		tooltip = tr("BUILD_HERE_FOR_X_BONUS")
 		if bldg_to_construct == Building.MINERAL_EXTRACTOR and tile.resource_production_bonus.has("minerals"):
 			if view.scale.x < 0.25:
-				tooltip += " (x %s)" % Helper.clever_round(tile.resource_production_bonus.minerals)
+				tooltip += " (x %s)" % Helper.format_num(tile.resource_production_bonus.minerals, true, 3)
 			icons = [Data.minerals_icon]
 		elif bldg_to_construct == Building.RESEARCH_LAB and tile.resource_production_bonus.has("SP"):
 			if view.scale.x < 0.25:
-				tooltip += " (x %s)" % Helper.clever_round(tile.resource_production_bonus.SP)
+				tooltip += " (x %s)" % Helper.format_num(tile.resource_production_bonus.SP, true, 3)
 			icons = [Data.SP_icon]
 		elif bldg_to_construct in [Building.POWER_PLANT, Building.SOLAR_PANEL] and tile.resource_production_bonus.has("energy"):
 			if view.scale.x < 0.25:
-				tooltip += " (x %s)" % Helper.clever_round(tile.resource_production_bonus.energy)
+				tooltip += " (x %s)" % Helper.format_num(tile.resource_production_bonus.energy, true, 3)
 			icons = [Data.energy_icon]
 		else:
 			tooltip = ""
@@ -1634,6 +1634,8 @@ func on_timeout():
 	var curr_time = Time.get_unix_time_from_system()
 	for time_bar_obj in time_bars:
 		var time_bar = time_bar_obj.node
+		if not time_bar.visible:
+			continue
 		var id2 = time_bar_obj.id
 		var type = time_bar_obj.type
 		var tile = game.tile_data[id2]
@@ -1687,7 +1689,7 @@ func on_timeout():
 		return
 	for i in len(rsrcs):
 		var tile = game.tile_data[i]
-		if tile.has("bldg") or tile.has("ancient_bldg"):
+		if (tile.has("bldg") or tile.has("ancient_bldg")) and is_instance_valid(rsrcs[i]) and rsrcs[i].visible:
 			Helper.update_rsrc(p_i, tile, rsrcs[i])
 	game.HUD.update_money_energy_SP()
 	game.HUD.update_minerals()

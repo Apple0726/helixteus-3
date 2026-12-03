@@ -3117,16 +3117,18 @@ func generate_tiles(id:int, first_time:bool):
 	var temperature_factor = 273.0
 	var AB_can_spawn_factor = 500.0
 	if ClusterModifier.LOT_MORE_ANCIENT_BLDGS in u_i.cluster_data[c_c].modifiers:
+		temperature_factor = 873.0
+		AB_can_spawn_factor = 2000.0
+	elif ClusterModifier.MORE_ANCIENT_BLDGS in u_i.cluster_data[c_c].modifiers:
 		temperature_factor = 473.0
 		AB_can_spawn_factor = 1000.0
-	elif ClusterModifier.MORE_ANCIENT_BLDGS in u_i.cluster_data[c_c].modifiers:
-		temperature_factor = 373.0
-		AB_can_spawn_factor = 750.0
-	if rng.randf() < AB_can_spawn_factor / coldest_star_temp:
+	var age_factor = log(max(1.0, u_i.age) + 1.0)
+	if rng.randf() < AB_can_spawn_factor * age_factor / coldest_star_temp:
+		temperature_factor *= age_factor
 		base_ancient_bldg_probability = 1 if p_i.temperature < temperature_factor else -pow(p_i.temperature / temperature_factor - 1, 2) + 1
 	if not planet_data[id].has("discovered"):
 		planet_data[id].ancient_bldgs = {}
-	planet_data_persistent[id].ancient_bldgs = planet_data[id].ancient_bldgs
+		planet_data_persistent[id].ancient_bldgs = planet_data[id].ancient_bldgs
 	var spaceport_spawned = false
 	if c_s_g != 0:
 		for t_id in empty_tiles:
