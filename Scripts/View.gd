@@ -325,6 +325,8 @@ func add_obj(obj_str:String, pos:Vector2, sc:float):
 			galaxy_obj_cache.refresh()
 			galaxy_obj_cache.show()
 			obj = galaxy_obj_cache
+			if galaxy_obj_cache.g_i.has("conquer_data"):
+				galaxy_obj_cache.set_process(true)
 			game.add_space_HUD()
 		else:
 			galaxy_obj_cache.free()

@@ -143,14 +143,16 @@ func update_money_energy_SP():
 		var soil_cost = game.view.obj.constr_costs_total.get("soil", 0.0)
 		money_text.text = "%s / %s" % [Helper.format_num(floor(game.money)), Helper.format_num(round(money_cost))]
 		energy_text.text = "%s / %s" % [Helper.format_num(floor(game.energy)), Helper.format_num(round(energy_cost))]
-		SP_text.text = "%s / %s" % [Helper.format_num(floor(game.SP)), Helper.format_num(round(SP_cost))]
+		if not is_zero_approx(SP_cost):
+			SP_text.text = "%s / %s" % [Helper.format_num(floor(game.SP)), Helper.format_num(round(SP_cost))]
+			SP_text["theme_override_colors/font_color"] = Color.GREEN if game.SP >= SP_cost else Color.RED
+		if not is_zero_approx(soil_cost):
+			soil_text.text = "%s / %s kg" % [Helper.format_num(round(game.mats.soil)), Helper.format_num(round(soil_cost))]
+			soil_text["theme_override_colors/font_color"] = Color.GREEN if game.mats.soil >= soil_cost else Color.RED
 		glass_text.text = "%s / %s kg" % [Helper.format_num(round(game.mats.glass)), Helper.format_num(round(glass_cost))]
-		soil_text.text = "%s / %s kg" % [Helper.format_num(round(game.mats.soil)), Helper.format_num(round(soil_cost))]
 		money_text["theme_override_colors/font_color"] = Color.GREEN if game.money >= money_cost else Color.RED
 		energy_text["theme_override_colors/font_color"] = Color.GREEN if game.energy >= energy_cost else Color.RED
-		SP_text["theme_override_colors/font_color"] = Color.GREEN if game.SP >= SP_cost else Color.RED
 		glass_text["theme_override_colors/font_color"] = Color.GREEN if game.mats.glass >= glass_cost else Color.RED
-		soil_text["theme_override_colors/font_color"] = Color.GREEN if game.mats.soil >= soil_cost else Color.RED
 	else:
 		money_text["theme_override_colors/font_color"] = Color.WHITE
 		energy_text["theme_override_colors/font_color"] = Color.WHITE

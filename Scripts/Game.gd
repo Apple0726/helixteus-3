@@ -1,9 +1,9 @@
 extends Node2D
 
 const TEST:bool = false
-const DATE:String = "27 Nov 2026"
-const VERSION:String = "v0.31.1"
-const COMPATIBLE_VERSIONS = ["v0.31"]
+const DATE:String = "4 Dec 2026"
+const VERSION:String = "v0.31.2"
+const COMPATIBLE_VERSIONS = ["v0.31", "v0.31.1"]
 
 var planet_textures:Array
 var bldg_textures:Array
@@ -1052,6 +1052,7 @@ func start_game(univ, new_save, DR_advantage):
 	
 	if not is_ancestor_of(HUD):
 		$HUD.add_child(HUD)
+		HUD.refresh_cluster_info()
 	c_v = "planet"
 	fn_save_game()
 	update_starfield = true
@@ -3126,7 +3127,7 @@ func generate_tiles(id:int, first_time:bool):
 	if rng.randf() < AB_can_spawn_factor * age_factor / coldest_star_temp:
 		temperature_factor *= age_factor
 		base_ancient_bldg_probability = 1 if p_i.temperature < temperature_factor else -pow(p_i.temperature / temperature_factor - 1, 2) + 1
-	if not planet_data[id].has("discovered"):
+	if not planet_data[id].has("discovered") or not planet_data[id].has("ancient_bldgs"):
 		planet_data[id].ancient_bldgs = {}
 		planet_data_persistent[id].ancient_bldgs = planet_data[id].ancient_bldgs
 	var spaceport_spawned = false
