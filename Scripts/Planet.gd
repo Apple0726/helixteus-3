@@ -280,7 +280,7 @@ func add_ancient_building_sprite(tile:Dictionary, tile_id:int, v:Vector2, buildi
 		glow.material.shader = preload("res://Shaders/Star.gdshader")
 		glow.material.set_shader_parameter("amplitude", 0.8)
 		glow.material.set_shader_parameter("twinkle_speed", 0.0)
-		glow.material.set_shader_parameter("color", glow_colors[tile.ancient_bldg.tier - 2])
+		glow.material.set_shader_parameter("color", glow_colors[min(tile.ancient_bldg.tier - 2, len(glow_colors) - 1)])
 		glow.material.resource_local_to_scene = true
 		bldgs[tile_id].add_child(glow)
 		glow.add_to_group("ancient_bldg_glows")
@@ -306,7 +306,7 @@ func show_tooltip(tile, tile_id:int):
 			tooltip += "\n[color=#88CCFF]%s[/color]" % [tr("CLICK_TO_CONFIGURE")]
 		additional_tooltip = tr("RIGHT_CLICK_FOR_MORE_ACTIONS")
 	elif tile.has("ancient_bldg"):
-		tooltip += "[color=#%s]" % Data.ancient_bldg_tier_colors[tile.ancient_bldg.tier - 1].to_html(false)
+		tooltip += "[color=#%s]" % Data.ancient_bldg_tier_colors[min(tile.ancient_bldg.tier, len(Data.ancient_bldg_tier_colors)) - 1].to_html(false)
 		var ancient_building_name = AncientBuilding.names[tile.ancient_bldg.name]
 		if tile.ancient_bldg.has("repair_cost"):
 			tooltip += tr("BROKEN_X").format({"building_name":tr(ancient_building_name.to_upper())})

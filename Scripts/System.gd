@@ -707,6 +707,8 @@ func build_MS(obj:Dictionary, MS_to_build:String):
 					game.energy_capacity += Helper.get_DS_capacity(obj)
 				elif obj.MS == "MME":
 					game.mineral_capacity += Helper.get_MME_capacity(obj)
+				if not obj.has("luminosity"):
+					game.planet_data_persistent[obj.l_id].repaired = true
 		else:
 			if build_all_MS_stages:
 				obj.MS_lv = Data.MS_num_stages[MS_to_build]

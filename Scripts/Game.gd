@@ -1,9 +1,9 @@
 extends Node2D
 
 const TEST:bool = false
-const DATE:String = "4 Dec 2026"
-const VERSION:String = "v0.31.2"
-const COMPATIBLE_VERSIONS = ["v0.31", "v0.31.1"]
+const DATE:String = "6 Dec 2026"
+const VERSION:String = "v0.31.2b"
+const COMPATIBLE_VERSIONS = ["v0.31", "v0.31.1", "v0.31.2", "v0.31.2a"]
 
 var planet_textures:Array
 var bldg_textures:Array
@@ -2714,8 +2714,8 @@ func generate_planets(id:int):#local id
 		stats_global.biggest_planet = max(p_i.size, stats_global.biggest_planet)
 		if c_s_g != 0:
 			if p_i.type in [11, 12]:
-				#if rng.randf() < min(sqrt(p_i.size) / 3000.0 + pow(p_i.pressure, 0.3) / 100.0, 0.03) * pow(u_i.get("age", 1.0), 0.15):
-				p_i["MS"] = "MME"
+				if rng.randf() < min(sqrt(p_i.size) / 3000.0 + pow(p_i.pressure, 0.3) / 100.0, 0.03) * pow(u_i.get("age", 1.0), 0.15):
+					p_i["MS"] = "MME"
 			elif rng.randf() < min(p_i.size / 500000.0 + pow(p_i.pressure, 0.7) / 400.0, 0.03) * pow(u_i.get("age", 1.0), 0.15):
 				p_i["MS"] = "SE"
 			if p_i.has("MS"):
@@ -2798,6 +2798,8 @@ func generate_planets(id:int):#local id
 				planet_data[i].erase("repair_cost")
 				planet_data[i].erase("MS")
 				planet_data[i].erase("MS_lv")
+			elif key == "repaired":
+				planet_data[i].erase("repair_cost")
 		if p_i_persistent.has("ancient_bldg"):
 			for AB in p_i_persistent.ancient_bldg:
 				if p_i_persistent.ancient_bldg[AB].has("repaired"):

@@ -687,8 +687,6 @@ func _on_MainMenu_pressed():
 	game.show_YN_panel(game.return_to_menu)
 
 func set_ship_btn_shader():
-	if game.science_level[Science.IMPROVED_STONE_CRUSHER] == 0:
-		return
 	var active = game.autocollect.has("passive_xp_tier")
 	ships_btn.material.set_shader_parameter("active", active)
 	if active:

@@ -144,7 +144,7 @@ func send_ships():
 						var tier = p_i.ancient_bldgs[AncientBuilding.SPACEPORT][0].tier
 						game.autocollect["passive_xp_tier"] = tier
 						game.autocollect["passive_xp_mult"] = game.system_data[game.c_s].diff
-						game.start_spaceport_timer(tier)
+						game.start_spaceport_timer()
 					else:
 						game.autocollect.erase("passive_xp_tier")
 				game.space_HUD.get_node("ConquerAll").visible = (game.u_i.lv >= 32 or game.subject_levels.dimensional_power >= 1) and not game.system_data[game.c_s].has("conquered")
