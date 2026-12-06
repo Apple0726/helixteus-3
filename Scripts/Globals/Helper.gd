@@ -737,6 +737,8 @@ func update_rsrc(p_i, tile, rsrc = null, active:bool = false):
 	elif tile.bldg.name == Building.BORING_MACHINE:
 		prod = tile.bldg.path_1_value * get_prod_mult(tile) * tile.get("mining_outpost_bonus", 1.0)
 		rsrc_text = "%s m/s" % format_num(prod, true)
+		if not tile.bldg.has("collect_date"):
+			tile.bldg.collect_date = curr_time
 		current_bar_value = fposmod((curr_time - tile.bldg.collect_date) * prod, 1.0)
 	elif tile.bldg.name in [Building.ATOM_MANIPULATOR, Building.SUBATOMIC_PARTICLE_REACTOR]:
 		if tile.bldg.has("qty"):

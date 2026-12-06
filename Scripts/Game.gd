@@ -2,8 +2,8 @@ extends Node2D
 
 const TEST:bool = false
 const DATE:String = "6 Dec 2026"
-const VERSION:String = "v0.31.2b"
-const COMPATIBLE_VERSIONS = ["v0.31", "v0.31.1", "v0.31.2", "v0.31.2a"]
+const VERSION:String = "v0.31.2c"
+const COMPATIBLE_VERSIONS = ["v0.31", "v0.31.1", "v0.31.2", "v0.31.2a", "v0.31.2b"]
 
 var planet_textures:Array
 var bldg_textures:Array
@@ -4509,6 +4509,8 @@ func _on_MMTimer_timeout():
 				$MMTimer.start()
 				return
 			var prod_mult = Helper.get_prod_mult(p_i) * p_i.get("mining_outpost_bonus", 1.0)
+			if not p_i.bldg.has("collect_date"):
+				p_i.bldg.collect_date = curr_time
 			var tiles_mined = (curr_time - p_i.bldg.collect_date) * p_i.bldg.path_1_value * prod_mult
 			if tiles_mined >= 1:
 				var rsrc_mined = Helper.mass_generate_rock(p_i, p_i, int(tiles_mined))

@@ -104,11 +104,13 @@ func terraform_planet():
 		AncientBuilding.OBSERVATORY:"SP",
 		AncientBuilding.SUBSTATION:"energy",
 	}
-	if ancient_bldg_id in [AncientBuilding.MINERAL_REPLICATOR, AncientBuilding.OBSERVATORY, AncientBuilding.SUBSTATION, AncientBuilding.MINING_OUTPOST]:
+	if ancient_bldg_id in [AncientBuilding.MINERAL_REPLICATOR, AncientBuilding.OBSERVATORY, AncientBuilding.SUBSTATION]:
 		p_i.resource_production_bonus[building_to_resource[ancient_bldg_id]] = ancient_bldg_bonus * (p_i.ash.richness if p_i.has("ash") else 1.0)
 		if ancient_bldg_id == AncientBuilding.SUBSTATION:
 			p_i.ancient_bldg_bonus_cap = ancient_bldg_bonus_cap
 			game.capacity_bonus_from_substation += Data.path_1[Building.POWER_PLANT].value * surface * p_i.ancient_bldg_bonus_cap
+	elif ancient_bldg_id == AncientBuilding.MINING_OUTPOST:
+		p_i.mining_outpost_bonus = ancient_bldg_bonus
 	elif ancient_bldg_id == AncientBuilding.NUCLEAR_FUSION_REACTOR:
 		for nfr in p_i.ancient_bldgs[AncientBuilding.NUCLEAR_FUSION_REACTOR]:
 			if not nfr.has("repair_cost"):
